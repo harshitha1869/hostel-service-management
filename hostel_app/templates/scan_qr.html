@@ -1,0 +1,51 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Scan Student QR</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 30px; }
+    #reader { width: 350px; margin: auto; }
+    .box { padding: 20px; background: #f0f0f0; border-radius: 10px; }
+  </style>
+</head>
+
+<body>
+
+<h2>Scan Student QR Code</h2>
+<p>Point your camera at the student's QR</p>
+
+<div id="reader"></div>
+
+<div id="result-box" class="box" style="display:none;">
+  <h3>Scanned Student ID:</h3>
+  <p id="student-id-text"></p>
+
+  <a id="continue-link" href="#" class="btn">Proceed</a>
+</div>
+
+<script>
+  function onScanSuccess(decodedText) {
+    document.getElementById("result-box").style.display = "block";
+    document.getElementById("student-id-text").innerText = decodedText;
+
+    // Redirect to backend with scanned ID
+    document.getElementById("continue-link").href = "/process-student/" + decodedText + "/";
+  }
+
+  function onScanFailure(error) {
+    // ignore scan errors
+  }
+
+  let scanner = new Html5QrcodeScanner(
+    "reader",
+    { fps: 10, qrbox: 250 }
+  );
+
+  scanner.render(onScanSuccess, onScanFailure);
+</script>
+
+</body>
+</html>

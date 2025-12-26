@@ -1,0 +1,315 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Circulars - Smart Hostel</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: #f9fafb;
+      color: #111;
+    }
+    header {
+      background: #fff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 0.8rem 2rem;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    header button {
+      border: none;
+      background: none;
+      color: #374151;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    header button:hover {
+      color: #2563eb;
+    }
+    header h1 {
+      margin-left: 1rem;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #111;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 2rem 1rem;
+    }
+    main h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    main p {
+      color: #6b7280;
+      margin-bottom: 1.5rem;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .card h3 {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 0.8rem;
+      font-size: 1rem;
+    }
+    .card input {
+      width: 100%;
+      padding: 0.6rem;
+      border: 2px solid #e5e7eb;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    .card input:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .stat-box {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .stat-box div {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    .danger { color: #dc2626; }
+    .primary { color: #2563eb; }
+    .muted { color: #6b7280; }
+    .circular {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 1rem 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .circular.pinned {
+      border-left: 4px solid #2563eb;
+      background: #f9fbff;
+    }
+    .circular h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .badges {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .badge {
+      padding: 0.25rem 0.6rem;
+      font-size: 0.8rem;
+      border-radius: 6px;
+    }
+    .badge-outline {
+      border: 1px solid #e5e7eb;
+      color: #374151;
+    }
+    .badge-high {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+    .badge-medium {
+      background: #fef3c7;
+      color: #b45309;
+    }
+    .badge-low {
+      background: #dcfce7;
+      color: #15803d;
+    }
+    .circular p {
+      margin: 0.5rem 0 1rem;
+      line-height: 1.5;
+    }
+    .attachments {
+      margin: 0.5rem 0;
+    }
+    .attachments button {
+      border: 1px solid #e5e7eb;
+      background: #fff;
+      border-radius: 6px;
+      padding: 0.3rem 0.6rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .attachments button:hover {
+      background: #f3f4f6;
+    }
+    .footer {
+      border-top: 1px solid #e5e7eb;
+      padding-top: 0.5rem;
+      font-size: 0.75rem;
+      color: #6b7280;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer button {
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: #2563eb;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <button onclick="goBack()">← Back to Dashboard</button>
+    <h1>🔔 Circulars</h1>
+  </header>
+  <main>
+    <h2>Notices & Announcements</h2>
+    <p>Stay updated with the latest hostel notifications and important announcements</p>
+    <div class="card">
+      <h3>🔍 Search Circulars</h3>
+      <input type="text" id="searchBox" placeholder="Search circulars by title, category, or content...">
+    </div>
+    <div class="stats">
+      <div class="stat-box">
+        <div class="danger">2</div>
+        <span>High Priority</span>
+      </div>
+      <div class="stat-box">
+        <div class="primary">2</div>
+        <span>Pinned</span>
+      </div>
+      <div class="stat-box">
+        <div class="muted">6</div>
+        <span>Total</span>
+      </div>
+    </div>
+    <div id="circularsList"></div>
+  </main>
+
+  <script>
+    const circulars = [
+      {
+        id: "CIR-001",
+        title: "Dining Hall Schedule Change",
+        date: "2023-10-26",
+        category: "Food Services",
+        priority: "high",
+        content: "Due to maintenance work, dining hall timings will be modified from October 28-30. Breakfast: 7:30-9:30 AM, Lunch: 12:30-2:30 PM, Dinner: 7:00-9:00 PM.",
+        isPinned: true,
+        attachments: ["schedule_update.pdf"]
+      },
+      {
+        id: "CIR-002",
+        title: "New Guest Policy Update",
+        date: "2023-10-25",
+        category: "Rules & Regulations",
+        priority: "medium",
+        content: "Updated guest policy effective November 1st. All guests must register at reception and provide valid ID.",
+        isPinned: false,
+        attachments: ["guest_policy.pdf"]
+      },
+      {
+        id: "CIR-003",
+        title: "Maintenance Notice: Water Shut-off",
+        date: "2023-10-25",
+        category: "Maintenance",
+        priority: "high",
+        content: "Water supply will be temporarily shut off on October 27th from 10 AM to 4 PM for pipeline maintenance in blocks A and B.",
+        isPinned: true,
+        attachments: []
+      }
+    ];
+function renderCirculars(filter = "") {
+  const list = document.getElementById("circularsList");
+  list.innerHTML = "";
+
+  const filtered = circulars.filter(c =>
+    c.title.toLowerCase().includes(filter.toLowerCase()) ||
+    c.category.toLowerCase().includes(filter.toLowerCase()) ||
+    c.content.toLowerCase().includes(filter.toLowerCase())
+  );
+
+  filtered.sort((a, b) => {
+    if (a.isPinned && !b.isPinned) return -1;
+    if (!a.isPinned && b.isPinned) return 1;
+    return new Date(b.date) - new Date(a.date);
+  });
+
+  if (filtered.length === 0) {
+    list.innerHTML = `<div class="card" style="text-align:center;padding:2rem;color:#6b7280">
+                        No circulars found
+                      </div>`;
+    return;
+  }
+
+  filtered.forEach(c => {
+    const priorityClass =
+      c.priority === "high" ? "badge-high" :
+      c.priority === "medium" ? "badge-medium" : "badge-low";
+
+    const circular = document.createElement("div");
+    circular.className = `circular ${c.isPinned ? "pinned" : ""}`;
+    circular.innerHTML = `
+      <h3>${c.isPinned ? "📌 " : ""}${c.title}</h3>
+      <div class="badges">
+        <span class="badge badge-outline">${c.category}</span>
+        <span class="badge ${priorityClass}">${c.priority}</span>
+        <span style="font-size:0.8rem;color:#6b7280">📅 ${new Date(c.date).toLocaleDateString()}</span>
+      </div>
+      <p>${c.content}</p>
+      ${
+        c.attachments.length > 0
+          ? `<div class="attachments">
+              <h4 style="font-size:0.9rem">Attachments:</h4>
+              ${c.attachments.map(att => `<button>⬇ ${att}</button>`).join(" ")}
+             </div>`
+          : ""
+      }
+      <div class="footer">
+        <span>ID: ${c.id}</span>
+        <button>View Details →</button>
+      </div>
+    `;
+    list.appendChild(circular);
+  });
+}
+
+    function goBack() {
+      window.location.href = "/dashboard/";
+    }
+
+    document.getElementById("searchBox").addEventListener("input", e => {
+      renderCirculars(e.target.value);
+    });
+
+    renderCirculars();
+  </script>
+</body>
+</html>

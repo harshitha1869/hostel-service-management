@@ -1,0 +1,197 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create Account - Smart Hostel</title>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .box {
+      background: #e6e9ea;
+      padding: 40px 50px;
+      border-radius: 15px;
+      width: 480px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .logo {
+      width: 45px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    .subtitle {
+      margin: 5px 0 25px;
+      color: #666;
+      font-size: 15px;
+    }
+
+    .tab-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .tab-buttons button {
+      width: 33%;
+      padding: 10px;
+      background: #d1d5db;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .active-tab {
+      background: #2764eb;
+      color: white;
+    }
+
+    form {
+      display: none;
+    }
+
+    .show {
+      display: block;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-top: 10px;
+      font-size: 15px;
+    }
+
+    button.submit-btn {
+      width: 100%;
+      background: #2764eb;
+      border: none;
+      padding: 12px;
+      margin-top: 18px;
+      color: white;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button.submit-btn:hover {
+      background: #1d4ed8;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+
+    <img src="{% static 'hostel_app/images/logo.png' %}" class="logo">
+
+    <h1>Create Account</h1>
+    <p class="subtitle">Smart Hostel – Choose account type</p>
+
+    <div class="tab-buttons">
+      <button id="studentTab" class="active-tab">Student</button>
+      <button id="hostelTab">Hostel Admin</button>
+      <button id="messTab">Mess Admin</button>
+    </div>
+
+    <!-- STUDENT SIGNUP -->
+    <form id="studentForm" class="show" method="POST" action="/signup/">
+      {% csrf_token %}
+      <input type="text" name="name" placeholder="Enter full name" required>
+      <input type="text" name="student_id" placeholder="Enter Student ID" required>
+      <input type="password" name="password" placeholder="Enter Password" required>
+
+      <button class="submit-btn" type="submit">Register</button>
+    </form>
+
+    <!-- HOSTEL ADMIN SIGNUP -->
+    <form id="hostelForm" method="POST" action="/signup/">
+      {% csrf_token %}
+      <input type="text" name="name" placeholder="Enter Admin Name" required>
+      <input type="text" name="hostel_username" placeholder="Enter Admin Username" required>
+      <input type="password" name="password" placeholder="Enter Password" required>
+
+      <button class="submit-btn" type="submit">Create Hostel Admin</button>
+    </form>
+
+    <!-- MESS ADMIN SIGNUP (FIXED NAME FIELD) -->
+    <form id="messForm" method="POST" action="/signup/">
+      {% csrf_token %}
+      <input type="text" name="name" placeholder="Enter Mess Admin Name" required>
+
+      <!-- FIXED: Updated incorrect 'username' to correct 'mess_username' -->
+      <input type="text" name="mess_username" placeholder="Enter Mess Username" required>
+
+      <input type="password" name="password" placeholder="Enter Password" required>
+
+      <button class="submit-btn" type="submit">Create Mess Admin</button>
+    </form>
+
+  </div>
+
+  <script>
+    const studentTab = document.getElementById("studentTab");
+    const hostelTab = document.getElementById("hostelTab");
+    const messTab = document.getElementById("messTab");
+
+    const studentForm = document.getElementById("studentForm");
+    const hostelForm = document.getElementById("hostelForm");
+    const messForm = document.getElementById("messForm");
+
+    studentTab.onclick = () => {
+      studentForm.classList.add("show");
+      hostelForm.classList.remove("show");
+      messForm.classList.remove("show");
+
+      studentTab.classList.add("active-tab");
+      hostelTab.classList.remove("active-tab");
+      messTab.classList.remove("active-tab");
+    };
+
+    hostelTab.onclick = () => {
+      studentForm.classList.remove("show");
+      hostelForm.classList.add("show");
+      messForm.classList.remove("show");
+
+      hostelTab.classList.add("active-tab");
+      studentTab.classList.remove("active-tab");
+      messTab.classList.remove("active-tab");
+    };
+
+    messTab.onclick = () => {
+      studentForm.classList.remove("show");
+      hostelForm.classList.remove("show");
+      messForm.classList.add("show");
+
+      messTab.classList.add("active-tab");
+      studentTab.classList.remove("active-tab");
+      hostelTab.classList.remove("active-tab");
+    };
+  </script>
+
+</body>
+</html>

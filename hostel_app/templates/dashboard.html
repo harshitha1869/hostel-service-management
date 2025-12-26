@@ -1,0 +1,280 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Hostel - Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: #f9fafb;
+      color: #111;
+    }
+    header {
+      background: #2563eb;
+      color: white;
+      padding: 0.5rem 2rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-icon {
+      background: white;
+      padding: 4px;
+      border-radius: 6px;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-icon img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+    .logo-text h1 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+    .logo-text p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: #dbeafe;
+    }
+    .logout-btn {
+      background: white;
+      color: #2563eb;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+    .logout-btn:hover {
+      background: #e0f2fe;
+    }
+    main {
+      max-width: 1200px;
+      margin: auto;
+      padding: 2rem;
+    }
+    main h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    main p {
+      color: #6b7280;
+      margin-bottom: 2rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 1.5rem;
+      cursor: pointer;
+      transition: box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card:hover {
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .icon-box {
+      font-size: 2rem;
+      width: 50px;
+      height: 50px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+    .card h3 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+    .card p {
+      margin: 0.25rem 0 0;
+      color: #6b7280;
+    }
+    .card-footer {
+      text-align: right;
+      margin-top: 1rem;
+    }
+    .card-footer button {
+      background: none;
+      border: none;
+      font-size: 0.9rem;
+      color: #2563eb;
+      cursor: pointer;
+    }
+    .card-footer button:hover {
+      text-decoration: underline;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .stat-card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 1rem 1.5rem;
+    }
+    .stat-card h4 {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #6b7280;
+      margin-bottom: 0.5rem;
+    }
+    .stat-card .value {
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+    .primary { color: #2563eb; }
+    .success { color: #16a34a; }
+    .warning { color: #f59e0b; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="navbar">
+      <div class="logo">
+        <div class="logo-icon">
+          <img src="{% static 'hostel_app/images/logo.png' %}" alt="Smart Hostel Logo" />
+
+        </div>
+        <div class="logo-text">
+          <h1>Smart Hostel</h1>
+          <p>Emergency Support System</p>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <h2>Welcome to Your Dashboard</h2>
+    <p>Access all hostel services and manage your requests from here</p>
+
+    <div class="grid">
+      <div class="card" onclick="navigate('qr')">
+        <div class="card-header">
+          <div class="icon-box" style="background:#2563eb;">📷</div>
+          <div>
+            <h3>Campus QR</h3>
+            <p>Access campus information via QR code</p>
+          </div>
+        </div>
+        <div class="card-footer"><button>Access Service →</button></div>
+      </div>
+
+      <div class="card" onclick="navigate('request')">
+        <div class="card-header">
+          <div class="icon-box" style="background:#16a34a;">🍽️</div>
+          <div>
+            <h3>Request for Food</h3>
+            <p>Submit food requests and meal preferences</p>
+          </div>
+        </div>
+        <div class="card-footer"><button>Access Service →</button></div>
+      </div>
+
+      <div class="card" onclick="navigate('history')">
+        <div class="card-header">
+          <div class="icon-box" style="background:#f59e0b;">📜</div>
+          <div>
+            <h3>History</h3>
+            <p>View your past requests and their status</p>
+          </div>
+        </div>
+        <div class="card-footer"><button>Access Service →</button></div>
+      </div>
+
+      <div class="card" onclick="navigate('circular')">
+        <div class="card-header">
+          <div class="icon-box" style="background:#ef4444;">🔔</div>
+          <div>
+            <h3>Circulars</h3>
+            <p>Read latest notices and announcements</p>
+          </div>
+        </div>
+        <div class="card-footer"><button>Access Service →</button></div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <h4>Active Requests</h4>
+        <div class="value primary">3</div>
+        <p style="color:#6b7280;font-size:0.8rem;">2 pending, 1 in progress</p>
+      </div>
+      <div class="stat-card">
+        <h4>Completed This Month</h4>
+        <div class="value success">12</div>
+        <p style="color:#6b7280;font-size:0.8rem;">+3 from last month</p>
+      </div>
+      <div class="stat-card">
+        <h4>New Circulars</h4>
+        <div class="value warning">2</div>
+        <p style="color:#6b7280;font-size:0.8rem;">Updated today</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function logout() {
+      window.location.href = "/";
+    }
+    function navigate(page) {
+    if (page === "qr") {
+      window.location.href = "/qr/";
+    } 
+    else if (page === "request") {
+      window.location.href = "/request/";
+    }
+    else if (page === "history") {
+      window.location.href = "/history/";
+    }
+    else if (page === "circular") {
+      window.location.href = "/circular/";
+    }
+  }
+  </script>
+  
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Hostel - Mess Admin Panel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+
+  <header class="bg-white shadow-md">
+    <div class="max-w-6xl mx-auto flex justify-between items-center px-4 py-3">
+      <div class="flex items-center space-x-3">
+        <img src="logo.png" alt="Smart Hostel Logo" class="w-10 h-10">
+        <div>
+          <h1 class="text-xl font-semibold text-gray-900">Smart Hostel</h1>
+          <p class="text-sm text-gray-600">Mess Admin Panel</p>
+        </div>
+      </div>
+      <button 
+        class="text-red-500 hover:text-red-700 font-semibold text-lg transition" 
+        onclick="logout()">
+        Logout
+      </button>
+    </div>
+  </header>
+
+  
+  <main class="max-w-6xl mx-auto mt-8 p-4">
+
+    
+    <div class="bg-white rounded-xl shadow-lg p-4 mb-6">
+      <h2 class="text-xl font-semibold mb-3 text-gray-800">Pending Food Requests (from Warden)</h2>
+      <table class="w-full border text-sm md:text-base">
+        <thead class="bg-gray-200">
+          <tr>
+            <th class="p-2 text-left">Student</th>
+            <th class="p-2 text-left">Hostel</th>
+            <th class="p-2 text-left">Room</th>
+            <th class="p-2 text-left">Reason</th>
+            <th class="p-2 text-left">Requested At</th>
+            <th class="p-2 text-left">Delivery</th>
+            <th class="p-2 text-left">Meal Requested</th>
+            <th class="p-2 text-left">Action</th>
+          </tr>
+        </thead>
+        <tbody id="pending-requests">
+          <tr class="border">
+            <td class="p-2">V Harshitha (23B01A12H7)</td>
+            <td class="p-2">Padmavathi</td>
+            <td class="p-2">201</td>
+            <td class="p-2">Fever</td>
+            <td class="p-2">10:15 AM</td>
+            <td class="p-2">Room Delivery</td>
+            <td class="p-2">Idly + Sambar (Breakfast)</td>
+            <td class="p-2">
+              <button class="deliver-btn bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600">Mark as Delivered</button>
+            </td>
+          </tr>
+
+        
+          <tr class="border">
+            <td class="p-2">M Pavani (23B01A12D8)</td>
+            <td class="p-2">Rajya Lakshmi</td>
+            <td class="p-2">305</td>
+            <td class="p-2">Stomach ache</td>
+            <td class="p-2">10:45 AM</td>
+            <td class="p-2">Friend Pickup</td>
+            <td class="p-2">Curd Rice + Rasam (Lunch)</td>
+            <td class="p-2">
+              <button class="deliver-btn bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600">Mark as Delivered</button>
+            </td>
+          </tr>
+
+          
+          <tr class="border">
+            <td class="p-2">S Nikhitha (23B01A12C4)</td>
+            <td class="p-2">Rajeswari</td>
+            <td class="p-2">102</td>
+            <td class="p-2">Cold</td>
+            <td class="p-2">8:30 AM</td>
+            <td class="p-2">Room Delivery</td>
+            <td class="p-2">Upma + Chutney (Breakfast)</td>
+            <td class="p-2">
+              <button class="deliver-btn bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600">Mark as Delivered</button>
+            </td>
+          </tr>
+
+    
+          <tr class="border">
+            <td class="p-2">K Divya (23B01A12B9)</td>
+            <td class="p-2">Medha</td>
+            <td class="p-2">110</td>
+            <td class="p-2">Headache</td>
+            <td class="p-2">12:00 PM</td>
+            <td class="p-2">Friend Pickup</td>
+            <td class="p-2">Chapati + Dal (Lunch)</td>
+            <td class="p-2">
+              <button class="deliver-btn bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600">Mark as Delivered</button>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-lg p-4">
+      <h2 class="text-xl font-semibold mb-3 text-gray-800">Delivered Food Requests</h2>
+      <table class="w-full border text-sm md:text-base">
+        <thead class="bg-gray-200">
+          <tr>
+            <th class="p-2 text-left">Student</th>
+            <th class="p-2 text-left">Hostel</th>
+            <th class="p-2 text-left">Room</th>
+            <th class="p-2 text-left">Reason</th>
+            <th class="p-2 text-left">Requested At</th>
+            <th class="p-2 text-left">Delivery</th>
+            <th class="p-2 text-left">Meal Requested</th>
+            <th class="p-2 text-left">Status</th>
+          </tr>
+        </thead>
+        <tbody id="approved-requests">
+        
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+  <script>
+    function logout() {
+      alert("You have been logged out!");
+      window.location.href = "login.html";
+    }
+
+    const buttons = document.querySelectorAll(".deliver-btn");
+    const approvedTable = document.getElementById("approved-requests");
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (!confirm("Are you sure you want to mark this request as delivered?")) return;
+
+        const row = btn.closest("tr");
+        const deliveredRow = row.cloneNode(true);
+        const cells = deliveredRow.querySelectorAll("td");
+
+        cells[cells.length - 1].remove();
+
+    
+        const statusCell = document.createElement("td");
+        statusCell.textContent = "Delivered ✅";
+        statusCell.className = "p-2 text-green-600 font-semibold";
+        deliveredRow.appendChild(statusCell);
+
+    
+        approvedTable.appendChild(deliveredRow);
+        row.remove();
+
+        alert("✅ Request marked as delivered!");
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,402 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request History - Smart Hostel Services</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #f4f6fa;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
+    }
+    .header {
+      background: #3a7bd5;
+      color: #fff;
+      padding: 1rem 0;
+      margin-bottom: 2rem;
+    }
+
+    .header .container {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .back-btn {
+      background: #fff;
+      color: #3a7bd5;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      background: #e6f0ff;
+    }
+
+    .header h1 {
+      font-size: 1.8rem;
+    }
+    .history-section h2 {
+      font-size: 1.6rem;
+      color: #3a3a3a;
+      margin-bottom: 0.5rem;
+    }
+
+    .history-section p {
+      color: #666;
+      margin-bottom: 1.5rem;
+    }
+    .history-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    .stat-card h3 {
+      color: #3a7bd5;
+      font-size: 1.5rem;
+      margin-bottom: 0.3rem;
+    }
+    .filter-options {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-select,
+    .date-filter {
+      padding: 0.5rem 1rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+    }
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .history-item {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.2rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      transition: 0.3s ease;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .request-info h3 {
+      font-size: 1.2rem;
+      color: #3a3a3a;
+    }
+
+    .status {
+      padding: 0.3rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .status.in-progress {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .status.completed {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .status.pending {
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    .item-details p {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 0.3rem;
+    }
+    .item-timeline {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px dashed #ccc;
+    }
+
+    .timeline-step {
+      text-align: center;
+      position: relative;
+      flex: 1;
+    }
+
+    .timeline-step .step-dot {
+      width: 12px;
+      height: 12px;
+      background: #ccc;
+      border-radius: 50%;
+      margin: 0 auto 0.3rem auto;
+    }
+
+    .timeline-step.completed .step-dot {
+      background: #3a7bd5;
+    }
+
+    .timeline-step.active .step-dot {
+      background: #f0ad4e;
+    }
+
+    .timeline-step p {
+      font-size: 0.85rem;
+    }
+
+    .timeline-step small {
+      display: block;
+      color: #777;
+    }
+    .btn-link {
+      margin-top: 0.8rem;
+      background: none;
+      color: #3a7bd5;
+      border: none;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 0;
+    }
+
+    .btn-link:hover {
+      color: #1f5fbf;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <button class="back-btn" onclick="navigateTo('/dashboard/')">← Back to Dashboard</button>
+      <h1>Request History</h1>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <div class="history-section">
+        <h2>Your Request History</h2>
+        <p>Track all your past meal requests and their current status</p>
+
+        <div class="history-stats">
+          <div class="stat-card">
+            <h3>15</h3>
+            <p>Total Requests</p>
+          </div>
+          <div class="stat-card">
+            <h3>12</h3>
+            <p>Completed</p>
+          </div>
+          <div class="stat-card">
+            <h3>2</h3>
+            <p>In Progress</p>
+          </div>
+          <div class="stat-card">
+            <h3>1</h3>
+            <p>Rejected</p>
+          </div>
+        </div>
+
+        <div class="filter-options">
+          <select class="filter-select">
+            <option value="all">All Requests</option>
+            <option value="pending">Pending</option>
+            <option value="in-progress">In Progress</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+          <input type="date" class="date-filter">
+        </div>
+
+        <div class="history-list">
+          <div class="history-item">
+            <div class="item-header">
+              <div class="request-info">
+                <h3>Food Request #FR2025-018</h3>
+                <p>Room A-201 • Lunch Delivery</p>
+              </div>
+              <span class="status in-progress">In Progress</span>
+            </div>
+            <div class="item-details">
+              <p><strong>Requested:</strong> Sept 18, 2025 at 12:30 PM</p>
+              <p><strong>Delivery Method:</strong> Direct to room</p>
+              <p><strong>Urgency:</strong> Normal</p>
+              <p><strong>Special Notes:</strong> Mild fever, need light meal</p>
+            </div>
+            <div class="item-timeline">
+              <div class="timeline-step completed">
+                <div class="step-dot"></div>
+                <p>Request Submitted <small>12:30 PM</small></p>
+              </div>
+              <div class="timeline-step completed">
+                <div class="step-dot"></div>
+                <p>Warden Approved <small>12:35 PM</small></p>
+              </div>
+              <div class="timeline-step active">
+                <div class="step-dot"></div>
+                <p>Being Prepared <small>12:45 PM</small></p>
+              </div>
+              <div class="timeline-step">
+                <div class="step-dot"></div>
+                <p>Out for Delivery</p>
+              </div>
+            </div>
+          </div>
+          <div class="history-item">
+            <div class="item-header">
+              <div class="request-info">
+                <h3>Food Request #FR2025-017</h3>
+                <p>Room A-201 • Dinner Delivery</p>
+              </div>
+              <span class="status completed">Completed</span>
+            </div>
+            <div class="item-details">
+              <p><strong>Requested:</strong> Sept 17, 2025 at 7:15 PM</p>
+              <p><strong>Delivered:</strong> Sept 17, 2025 at 8:20 PM</p>
+              <p><strong>Delivery Method:</strong> Friend pickup (Priya - B-305)</p>
+              <p><strong>Urgency:</strong> Urgent</p>
+            </div>
+            <button class="btn-link">View Full Details</button>
+          </div>
+
+          <div class="history-item">
+            <div class="item-header">
+              <div class="request-info">
+                <h3>Food Request #FR2025-016</h3>
+                <p>Room A-201 • Breakfast Delivery</p>
+              </div>
+              <span class="status completed">Completed</span>
+            </div>
+            <div class="item-details">
+              <p><strong>Requested:</strong> Sept 16, 2025 at 8:00 AM</p>
+              <p><strong>Delivered:</strong> Sept 16, 2025 at 8:45 AM</p>
+              <p><strong>Delivery Method:</strong> Direct to room</p>
+              <p><strong>Urgency:</strong> Normal</p>
+            </div>
+            <button class="btn-link">View Full Details</button>
+          </div>
+
+          <div class="history-item">
+            <div class="item-header">
+              <div class="request-info">
+                <h3>Food Request #FR2025-015</h3>
+                <p>Room A-201 • Lunch Delivery</p>
+              </div>
+              <span class="status completed">Completed</span>
+            </div>
+            <div class="item-details">
+              <p><strong>Requested:</strong> Sept 15, 2025 at 1:20 PM</p>
+              <p><strong>Delivered:</strong> Sept 15, 2025 at 2:10 PM</p>
+              <p><strong>Delivery Method:</strong> Direct to room</p>
+              <p><strong>Urgency:</strong> Critical</p>
+            </div>
+            <button class="btn-link">View Full Details</button>
+          </div>
+
+          <div class="history-item">
+            <div class="item-header">
+              <div class="request-info">
+                <h3>Food Request #FR2025-014</h3>
+                <p>Room A-201 • Snacks Delivery</p>
+              </div>
+              <span class="status pending">Pending Approval</span>
+            </div>
+            <div class="item-details">
+              <p><strong>Requested:</strong> Sept 14, 2025 at 4:30 PM</p>
+              <p><strong>Delivery Method:</strong> Friend pickup (Anjali - C-102)</p>
+              <p><strong>Urgency:</strong> Normal</p>
+              <p><strong>Status:</strong> Awaiting warden approval</p>
+            </div>
+            <button class="btn-link">View Full Details</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function navigateTo(url) {
+  window.location.href = url;
+}
+
+
+    const filterSelect = document.querySelector(".filter-select");
+    const dateFilter = document.querySelector(".date-filter");
+    const historyItems = document.querySelectorAll(".history-item");
+
+    filterSelect.addEventListener("change", filterRequests);
+    dateFilter.addEventListener("change", filterRequests);
+
+    function filterRequests() {
+      const selectedStatus = filterSelect.value;
+      const selectedDate = dateFilter.value;
+
+      historyItems.forEach(item => {
+        const statusEl = item.querySelector(".status");
+        const text = item.textContent.toLowerCase();
+        const status = statusEl ? statusEl.textContent.toLowerCase() : "";
+
+        let matchesStatus =
+          selectedStatus === "all" ||
+          status.includes(selectedStatus.replace("-", " "));
+
+        let matchesDate = true;
+        if (selectedDate) {
+          matchesDate = text.includes(
+            new Date(selectedDate).toLocaleString("en-us", {
+              month: "short",
+              day: "numeric",
+              year: "numeric"
+            }).split(",").join("").toLowerCase()
+          );
+        }
+
+        item.style.display = matchesStatus && matchesDate ? "block" : "none";
+      });
+    }
+  </script>
+</body>
+</html>
